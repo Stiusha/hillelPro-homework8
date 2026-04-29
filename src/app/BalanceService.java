@@ -2,21 +2,11 @@ package app;
 
 public class BalanceService {
 
-    private double balance = 0;
-
-    public double getBalance() {
-        return this.balance;
-    }
-
-    public void setBalance(double balance) {
-        this.balance = balance;
-    }
-
-    public void transaction(double amount) {
-        if (this.balance < amount) {
+    public void transaction(Account account, double amount) {
+        if (account.getBalance() < amount) {
             throw new FundsException("Insufficient funds!");
         }
-        this.balance = this.balance - amount;
-    }
 
+        account.setBalance(account.getBalance() - amount);
+    }
 }
